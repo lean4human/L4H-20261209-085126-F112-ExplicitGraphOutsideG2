@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list projects to itself and an absent letter contributes no occurrence. The adjacency condition uses distinct parameters.",
+      "clause": "ordered-two-letter-projection",
+      "conclusion": "Every occurrence of either named letter survives, with both multiplicity and relative position in the list preserved.",
+      "definitions": "The paper's morphism fixes the named letters and sends every other letter to the empty word. List.filter realizes its concatenation extension.",
+      "dependencies": "Mathlib and Lean provide finite Lists and List.filter with Boolean equality from decidable equality.",
+      "hypotheses": "Decidable equality on the vertex type implements the two equality tests. The fixed finite carrier provides such an instance.",
+      "nonvacuity": "For distinct a and b the list [a,b,a] projects to [a,b,a], while [a,a,b] retains its different order.",
+      "quantifiers": "The helper accepts any finite list over the vertex type and takes both projection letters as arguments.",
+      "scope_and_credit": "Section 2 on PDF page 4 defines this projection. Its representation by an order-preserving list filter is the formal encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex still has count two in both words. Distinctness of the two words is unnecessary in the source and Lean.",
+      "clause": "two-full-alphabet-uniform-words",
+      "conclusion": "The two count predicates give the full common alphabet required by Definition 1 and the uniformity required by Definition 14.",
+      "definitions": "At k = 2, Definition 14 requires two occurrences of each vertex in each word, as encoded by equality of each List.count to two.",
+      "dependencies": "The count predicates use the List.count API with the same decidable vertex equality used by the projection filter.",
+      "hypotheses": "Both lists have elements in V. Every element of V appears because its count in each list is the positive integer two.",
+      "nonvacuity": "A finite vertex enumeration repeated twice gives a list satisfying the counts. The additional projection biconditional tests the graph.",
+      "quantifiers": "There is one pair of finite words for the whole graph. Each of the two occurrence conditions separately ranges over all vertices.",
+      "scope_and_credit": "Definitions 1 and 14 on PDF pages 5 and 10 provide the joint model. The frozen specialization has the single parameter value two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal vertices the implication imposes no projection test. Testing both orders of a distinct pair gives equivalent conditions.",
+      "clause": "adjacency-iff-projection-equality",
+      "conclusion": "Adjacency gives equal projections, and equality of projections gives adjacency. The second direction also forces inequality for nonedges.",
+      "definitions": "The equality compares the actual projected lists. SimpleGraph.Adj encodes the undirected edge relation of Definition 1.",
+      "dependencies": "The statement depends on SimpleGraph.Adj and equality of the two lists computed by the previous projection definition.",
+      "hypotheses": "The graph is loopless and symmetric. The distinct-vertex condition follows the source edge set of two-element subsets.",
+      "nonvacuity": "Using the same twice-repeated enumeration in both coordinates represents the complete graph on this carrier and realizes the equality side.",
+      "quantifiers": "The distinct-pair test is universal over the vertices and uses the same existentially chosen words for all pairs.",
+      "scope_and_credit": "Definition 1 on PDF page 5 provides the biconditional, with the undirected graph convention specified on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom and top subsets both occur. A singleton subset and its point remain distinct vertices by the sum tags.",
+      "clause": "finite-disjoint-point-and-subset-vertices",
+      "conclusion": "The Lean graph has precisely the two requested vertex parts, including the full family of subset vertices.",
+      "definitions": "Fin 24 provides the labels zero through 23, Finset on this finite domain represents its full power set, and Sum provides disjoint tags.",
+      "dependencies": "The construction uses the standard Fin, Finset and Sum types and the SimpleGraph structure on their tagged carrier.",
+      "hypotheses": "Each subset of the point set is finite, so specifying the subset class by Finset imposes exactly the intended domain.",
+      "nonvacuity": "There are 24 + 2^24 vertices. In particular, the carrier has a point vertex and a distinct empty-subset vertex.",
+      "quantifiers": "The carrier is fixed once for the witness. It includes every one of the 24 point labels and the tagged copy of every subset.",
+      "scope_and_credit": "TrureTuring supplies U24 as the explicit answer to the paper's open request in Section 5 on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is isolated, the full subset meets every point, and all pairs inside either part have false adjacency.",
+      "clause": "bipartite-membership-adjacency",
+      "conclusion": "The displayed clauses define symmetric adjacency and forbid loops, so they yield the stipulated undirected bipartite incidence graph.",
+      "definitions": "For opposite tags the edge test is set membership of the point in the subset. For equal tags adjacency is false.",
+      "dependencies": "Only finite-set membership and the four cases of the two Sum tags are needed for the SimpleGraph fields.",
+      "hypotheses": "The pair of disjoint vertex parts determines which branch applies. No hypotheses restrict the subsets or the point labels.",
+      "nonvacuity": "Each point is adjacent to its tagged singleton subset and has no edge to the tagged empty subset.",
+      "quantifiers": "The adjacency match covers every ordered pair of vertices, including both orientations of each cross-part pair.",
+      "scope_and_credit": "This incidence relation is part of the TrureTuring witness. The paper's graph convention admits isolates and imposes no connectivity requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All lists satisfying the two counts are covered, including any choices with tied subset cuts or different point orders in the two words.",
+      "clause": "explicit-nonmembership",
+      "conclusion": "A proof of the frozen target shows U24 lies outside G2 and supplies the concrete example requested in Section 5.",
+      "definitions": "The target applies exactly the preceding model to the fixed graph U24 and negates the resulting representation proposition.",
+      "dependencies": "The frozen target uses only its three local definitions and the Mathlib imports. The separately pinned proof invokes TrureTuring's u24_not_in_g2.",
+      "hypotheses": "The graph is the explicit membership graph. The source asks for a graph outside G2 and allows this finite simple graph as a witness.",
+      "nonvacuity": "The graph is given by a concrete incidence rule, and the all-vertex occurrence conditions can be met by lists before the edge test is imposed.",
+      "quantifiers": "Negating InG2 denies the existence of every possible pair of 2-uniform representing lists on the full fixed vertex set.",
+      "scope_and_credit": "The five paper authors pose the explicit-witness question on page 19 after establishing nonuniversality on page 15. The pinned TrureTuring declaration supplies and verifies U24.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20433330152730abb775ae4eedfa22a94250e58f6a01fcf9faf7940948726c01",
+  "repository": "lean4human/L4H-20261209-085126-F112-ExplicitGraphOutsideG2",
+  "reviewer_operation": "site-review-JzC_jZrQwHvkGeQ-2U-MEDZMyZjZ3Lh0Ug2m6Rqmpi0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and Lean target with the fixed arXiv v1 PDF. Section 2 defines the projection on actual finite words and gives the full common alphabet and adjacency equivalence. Definition 14 supplies the uniformity condition on both lists. The separate universal counts specialize this to k = 2, give the full alphabets, and preserve every distinct-pair constraint. Section 5 asks for an explicit graph outside G₂ following the nonuniversality result in Theorem 29 and Remark 30. The frozen manuscript identifies the chosen witness by its two finite tagged parts and all of its adjacency rules, and the negated representation of that same graph is the complete obligation. Its empty-set vertex is permitted. The question is credited to the five paper authors and the chosen graph and proof to TrureTuring.",
+  "source_digest": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68",
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $\\pi_{x,y}(w)$ be the word obtained by retaining only the letters $x$ and $y$ in $w$, in their original order.",
+      "id": "ordered-two-letter-projection",
+      "lean_fragment": "def AdamsonG2.twoProjection {V : Type*} [DecidableEq V] (a b : V) (w : List V) : List V :=\n  w.filter fun z => z == a || z == b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are two words $w,v$ over $V(G)$ such that each vertex occurs exactly twice in each word",
+      "id": "two-full-alphabet-uniform-words",
+      "lean_fragment": "∃ w v : List V, (∀ z, w.count z = 2) ∧ (∀ z, v.count z = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of distinct vertices $x,y$, the edge $\\{x,y\\}$ belongs to $G$ if and only if $\\pi_{x,y}(w)=\\pi_{x,y}(v)$.",
+      "id": "adjacency-iff-projection-equality",
+      "lean_fragment": "∀ x y, x ≠ y → (G.Adj x y ↔ twoProjection x y w = twoProjection x y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=\\{0,\\ldots,23\\}$ and let $U_{24}$ be the bipartite graph with vertex parts $A$ and the set of all subsets of $A$, taken as disjoint copies.",
+      "id": "finite-disjoint-point-and-subset-vertices",
+      "lean_fragment": "def AdamsonG2.U24 : SimpleGraph (Fin 24 ⊕ Finset (Fin 24)) where",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point $a$ is adjacent to a subset $S$ exactly when $a\\in S$.",
+      "id": "bipartite-membership-adjacency",
+      "lean_fragment": "Adj x y := match x, y with\n    | Sum.inl a, Sum.inr s => a ∈ s\n    | Sum.inr s, Sum.inl a => a ∈ s\n    | _, _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $U_{24}\\notin\\mathcal{G}_2$.",
+      "id": "explicit-nonmembership",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ AdamsonG2.InG2 AdamsonG2.U24",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0cb6975bf94e0189d60fe992c1f677568449da8",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the incidence graph of 24 points and their full power set and asks for a proof that no two 2-uniform words represent it.",
+      "credit": "Adamson, Dietz, Fleischmann, Huch, and Sacher define the graph classes and pose the question. The pinned TrureTuring work supplies the explicit construction and its Lean proof.",
+      "motivation": "The paper's counting result guarantees a graph outside G₂. The conclusion asks for a concrete graph exhibiting that limitation of two-uniform projection representations.",
+      "statement": "For a finite simple graph $G$, let $\\pi_{x,y}(w)$ be the word obtained by retaining only the letters $x$ and $y$ in $w$, in their original order. Write $G\\in\\mathcal{G}_2$ precisely when there are two words $w,v$ over $V(G)$ such that each vertex occurs exactly twice in each word and, for every pair of distinct vertices $x,y$, the edge $\\{x,y\\}$ belongs to $G$ if and only if $\\pi_{x,y}(w)=\\pi_{x,y}(v)$.\n\nThe authors ask for an explicit graph outside $\\mathcal{G}_2$. Let $A=\\{0,\\ldots,23\\}$ and let $U_{24}$ be the bipartite graph with vertex parts $A$ and the set of all subsets of $A$, taken as disjoint copies. A point $a$ is adjacent to a subset $S$ exactly when $a\\in S$. Show that $U_{24}\\notin\\mathcal{G}_2$.",
+      "title": "An explicit graph with no π-representation by two 2-uniform words"
+    },
+    "zh": {
+      "contribution": "冻结目标给出 24 个点与其全部子集构成的关联图，并要求证明任意两个 2-均匀词都无法表示该图。",
+      "credit": "Adamson、Dietz、Fleischmann、Huch 和 Sacher 定义图类并提出问题。固定版本的 TrureTuring 提供显式构造及 Lean 证明。",
+      "motivation": "论文的计数结论保证存在不属于 G₂ 的图，结语要求给出一张具体的图，展示双词投影表示在均匀度为二时的限制。",
+      "statement": "设 $G$ 是有限简单图。记 $\\pi_{x,y}(w)$ 为从词 $w$ 中按原有次序只保留字母 $x$ 和 $y$ 得到的词。若两个以 $V(G)$ 为字母表的词 $w,v$ 满足每个顶点在每个词中恰出现两次，且对任意不同的顶点 $x,y$，$\\{x,y\\}$ 是 $G$ 的边当且仅当 $\\pi_{x,y}(w)=\\pi_{x,y}(v)$，则称这两个词给出了 $G$ 的 2-均匀双词 π 表示。记 $\\mathcal{G}_2$ 为恰由具有这种表示的图组成的图类。\n\n原文要求给出一张不属于 $\\mathcal{G}_2$ 的显式图。令 $A=\\{0,\\ldots,23\\}$，构造二部图 $U_{24}$，两侧分别为 $A$ 和 $A$ 的所有子集，取互不相交的副本。点 $a$ 与子集 $S$ 相邻当且仅当 $a\\in S$。证明 $U_{24}\\notin\\mathcal{G}_2$。",
+      "title": "一个无法用两个 2-均匀词作 π 表示的显式图"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085126-F112-ExplicitGraphOutsideG2",
+  "review_scope": {
+    "boundary_cases": "Order and repeated letters survive projection. Loops are excluded, pairs inside either part are nonadjacent, and the empty subset is an isolated vertex.",
+    "correspondence": {
+      "conclusion": "There is no pair of words satisfying all the count and adjacency conditions for the explicitly specified U24 graph.",
+      "correspondence": "The point labels and subsets correspond to Fin 24 and Finset (Fin 24), separated by sum tags. The incidence branches and the negated existential representation agree with the frozen manuscript.",
+      "definitions": "Ordered filtering realizes the projection. The representation is by two words of multiplicity two with adjacency equivalent to projection equality. The witness is the graph of point membership in subsets.",
+      "hypotheses": "The fixed graph is finite, simple and undirected. Both lists use the full tagged vertex set, with count two at every vertex, and the edge test ranges over distinct pairs.",
+      "reviewer": "site-review-JzC_jZrQwHvkGeQ-2U-MEDZMyZjZ3Lh0Ug2m6Rqmpi0",
+      "scope": "This target answers the explicit G₂ witness request. Conjecture 31 on strict adjacent inclusions and the other questions in Section 5 have independent scopes.",
+      "source_statement": "Adamson et al., arXiv:2605.27183v1, Section 5, PDF page 19, final paragraph, asks to find a graph outside G₂. Section 2 and Definition 14 define the representation."
+    },
+    "dependencies": "SimpleGraph, Finset and List supply the frozen definitions. Definitions 1 and 14 fix the source interpretation. The construction and its closure are attributed to the pinned TrureTuring endpoint.",
+    "domains": "All words are finite lists. The graph carrier has a point part Fin 24 and a subset part Finset (Fin 24) in disjoint copies.",
+    "nonvacuity": "Both vertex parts are inhabited. Uniform lists on the fixed carrier exist by repeating a vertex enumeration, and the target rules them out as representations with the required edge relation.",
+    "preparer": "site-publication-d0cb6975bf94e0189d60fe992c1f677568449da8",
+    "reviewer": "site-review-JzC_jZrQwHvkGeQ-2U-MEDZMyZjZ3Lh0Ug2m6Rqmpi0",
+    "source_sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68",
+    "target_digest": "2267dc6829dd4ac74fecef8ba32ee4506fe1aea9ad62c2e8990e137a88fc10c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Amanita Dietz",
+      "Pamela Fleischmann",
+      "Annika Huch",
+      "Silas Cato Sacher"
+    ],
+    "locator": "§5 Conclusion, p. 19, final paragraph. “We did not find an example of a graph G such that G ∉ G₂. By Remark 30 we know that such a graph exists. Finding such a graph remains an open problem.”",
+    "path": "README.md",
+    "prior_credit": "Adamson, Dietz, Fleischmann, Huch, and Sacher establish nonuniversality in Theorem 29 and Remark 30 and ask for an explicit graph in §5. TrureTuring gives the incidence graph U₂₄ and proves that it lies outside G₂ in the pinned theorem u24_not_in_g2.",
+    "revision": "d0cb6975bf94e0189d60fe992c1f677568449da8",
+    "sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68"
+  },
+  "source_digest": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68",
+  "sources": {
+    "README.md": {
+      "sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Finset.Basic\nimport Mathlib.Data.List.Basic\n\n/-- Keep the two specified letters in their original order, with multiplicities. -/\ndef AdamsonG2.twoProjection {V : Type*} [DecidableEq V] (a b : V) (w : List V) : List V :=\n  w.filter fun z => z == a || z == b\n\n/-- Membership in the class represented by two words that are each 2-uniform. -/\ndef AdamsonG2.InG2 {V : Type*} [DecidableEq V] (G : SimpleGraph V) : Prop :=\n  ∃ w v : List V, (∀ z, w.count z = 2) ∧ (∀ z, v.count z = 2) ∧\n    ∀ x y, x ≠ y → (G.Adj x y ↔ twoProjection x y w = twoProjection x y v)\n\n/-- The bipartite incidence graph of 24 points and all their subsets. -/\ndef AdamsonG2.U24 : SimpleGraph (Fin 24 ⊕ Finset (Fin 24)) where\n  Adj x y := match x, y with\n    | Sum.inl a, Sum.inr s => a ∈ s\n    | Sum.inr s, Sum.inl a => a ∈ s\n    | _, _ => False\n  symm := ⟨by intro x y h; cases x <;> cases y <;> exact h⟩\n  loopless := ⟨by intro x; cases x <;> simp⟩\n\ndef wishpool_target_prop : Prop :=\n  ¬ AdamsonG2.InG2 AdamsonG2.U24\n",
+    "state": "preparing",
+    "target_digest": "2267dc6829dd4ac74fecef8ba32ee4506fe1aea9ad62c2e8990e137a88fc10c6"
+  },
+  "target_id": "proposition"
+}
