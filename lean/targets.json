@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085126-F112-ExplicitGraphOutsideG2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $\\pi_{x,y}(w)$ be the word obtained by retaining only the letters $x$ and $y$ in $w$, in their original order. Write $G\\in\\mathcal{G}_2$ precisely when there are two words $w,v$ over $V(G)$ such that each vertex occurs exactly twice in each word and, for every pair of distinct vertices $x,y$, the edge $\\{x,y\\}$ belongs to $G$ if and only if $\\pi_{x,y}(w)=\\pi_{x,y}(v)$.\n\nThe authors ask for an explicit graph outside $\\mathcal{G}_2$. Let $A=\\{0,\\ldots,23\\}$ and let $U_{24}$ be the bipartite graph with vertex parts $A$ and the set of all subsets of $A$, taken as disjoint copies. A point $a$ is adjacent to a subset $S$ exactly when $a\\in S$. Show that $U_{24}\\notin\\mathcal{G}_2$.",
+          "title": "An explicit graph with no π-representation by two 2-uniform words",
+          "value": "This explicit incidence graph exhibits the limitations of two-word projection representations when the multiplicity of each vertex in each word is fixed at two."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单图。记 $\\pi_{x,y}(w)$ 为从词 $w$ 中按原有次序只保留字母 $x$ 和 $y$ 得到的词。若两个以 $V(G)$ 为字母表的词 $w,v$ 满足每个顶点在每个词中恰出现两次，且对任意不同的顶点 $x,y$，$\\{x,y\\}$ 是 $G$ 的边当且仅当 $\\pi_{x,y}(w)=\\pi_{x,y}(v)$，则称这两个词给出了 $G$ 的 2-均匀双词 π 表示。记 $\\mathcal{G}_2$ 为恰由具有这种表示的图组成的图类。\n\n原文要求给出一张不属于 $\\mathcal{G}_2$ 的显式图。令 $A=\\{0,\\ldots,23\\}$，构造二部图 $U_{24}$，两侧分别为 $A$ 和 $A$ 的所有子集，取互不相交的副本。点 $a$ 与子集 $S$ 相邻当且仅当 $a\\in S$。证明 $U_{24}\\notin\\mathcal{G}_2$。",
+          "title": "一个无法用两个 2-均匀词作 π 表示的显式图",
+          "value": "这张显式关联图展示了双词投影表示的限制。把每个顶点在每个词中的出现次数固定为两次，就会有图无法表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Duncan Adamson",
+          "Amanita Dietz",
+          "Pamela Fleischmann",
+          "Annika Huch",
+          "Silas Cato Sacher"
+        ],
+        "locator": "§5 Conclusion, p. 19, final paragraph. “We did not find an example of a graph G such that G ∉ G₂. By Remark 30 we know that such a graph exists. Finding such a graph remains an open problem.”",
+        "path": "README.md",
+        "prior_credit": "Adamson, Dietz, Fleischmann, Huch, and Sacher establish nonuniversality in Theorem 29 and Remark 30 and ask for an explicit graph in §5. TrureTuring gives the incidence graph U₂₄ and proves that it lies outside G₂ in the pinned theorem u24_not_in_g2.",
+        "revision": "d0cb6975bf94e0189d60fe992c1f677568449da8",
+        "sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68"
+      },
+      "state": "preparing",
+      "target_digest": "2267dc6829dd4ac74fecef8ba32ee4506fe1aea9ad62c2e8990e137a88fc10c6"
+    }
+  }
 }
