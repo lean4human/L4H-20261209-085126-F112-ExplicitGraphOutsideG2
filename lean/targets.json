@@ -24,6 +24,30 @@
           "value": "这张显式关联图展示了双词投影表示的限制。把每个顶点在每个词中的出现次数固定为两次，就会有图无法表示。"
         }
       },
+      "review": {
+        "boundary_cases": "Order and repeated letters survive projection. Loops are excluded, pairs inside either part are nonadjacent, and the empty subset is an isolated vertex.",
+        "correspondence": {
+          "conclusion": "There is no pair of words satisfying all the count and adjacency conditions for the explicitly specified U24 graph.",
+          "correspondence": "The point labels and subsets correspond to Fin 24 and Finset (Fin 24), separated by sum tags. The incidence branches and the negated existential representation agree with the frozen manuscript.",
+          "definitions": "Ordered filtering realizes the projection. The representation is by two words of multiplicity two with adjacency equivalent to projection equality. The witness is the graph of point membership in subsets.",
+          "hypotheses": "The fixed graph is finite, simple and undirected. Both lists use the full tagged vertex set, with count two at every vertex, and the edge test ranges over distinct pairs.",
+          "reviewer": "site-review-JzC_jZrQwHvkGeQ-2U-MEDZMyZjZ3Lh0Ug2m6Rqmpi0",
+          "scope": "This target answers the explicit G₂ witness request. Conjecture 31 on strict adjacent inclusions and the other questions in Section 5 have independent scopes.",
+          "source_statement": "Adamson et al., arXiv:2605.27183v1, Section 5, PDF page 19, final paragraph, asks to find a graph outside G₂. Section 2 and Definition 14 define the representation."
+        },
+        "dependencies": "SimpleGraph, Finset and List supply the frozen definitions. Definitions 1 and 14 fix the source interpretation. The construction and its closure are attributed to the pinned TrureTuring endpoint.",
+        "domains": "All words are finite lists. The graph carrier has a point part Fin 24 and a subset part Finset (Fin 24) in disjoint copies.",
+        "evidence": {
+          "audit_sha256": "12a84c6d986b5c2c24ed41e851163b62f24c907fec2532a49b6c6e0e57d067e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20433330152730abb775ae4eedfa22a94250e58f6a01fcf9faf7940948726c01"
+        },
+        "nonvacuity": "Both vertex parts are inhabited. Uniform lists on the fixed carrier exist by repeating a vertex enumeration, and the target rules them out as representations with the required edge relation.",
+        "preparer": "site-publication-d0cb6975bf94e0189d60fe992c1f677568449da8",
+        "reviewer": "site-review-JzC_jZrQwHvkGeQ-2U-MEDZMyZjZ3Lh0Ug2m6Rqmpi0",
+        "source_sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68",
+        "target_digest": "2267dc6829dd4ac74fecef8ba32ee4506fe1aea9ad62c2e8990e137a88fc10c6"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -38,7 +62,7 @@
         "revision": "d0cb6975bf94e0189d60fe992c1f677568449da8",
         "sha256": "a2caacfc749c5113baef489edf5c373a6f0fc069af33d97aea7086df0f1c3b68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2267dc6829dd4ac74fecef8ba32ee4506fe1aea9ad62c2e8990e137a88fc10c6"
     }
   }
